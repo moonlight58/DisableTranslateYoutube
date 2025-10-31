@@ -46,19 +46,6 @@
     }
   }
 
-  // --- Force English Subtitles ---
-  function setEnglishSubtitle() {
-    const btn = document.querySelector('.ytp-subtitles-button');
-    if (!btn) return;
-    // enable subs if not active
-    if (!btn.classList.contains('ytp-button-active')) btn.click();
-
-    // attempt to select English subs if available
-    const engTrack = Array.from(document.querySelectorAll('.ytp-menuitem'))
-      .find(el => el.innerText.includes('English'));
-    if (engTrack) engTrack.click();
-  }
-
   // --- Force English Audio Track ---
   function setEnglishAudioTrack() {
     const audioMenu = Array.from(document.querySelectorAll('.ytp-menuitem'))
@@ -70,7 +57,6 @@
   function handleVideo() {
     setTimeout(() => {
       restoreEnglishTitle();
-      setEnglishSubtitle();
       setEnglishAudioTrack();
     }, 1000);
   }
